@@ -1,0 +1,10 @@
+#glock config file
+
+wallpaper      /usr/local/share/i3glock/wallp.jpg
+
+dim     0.7
+blur    5
+
+base_color      eceff4
+verify_color    a3be8c
+wrong_color     bf616a

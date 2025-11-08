@@ -1,0 +1,76 @@
+#!/usr/bin/bash
+
+config="$HOME/.config/i3glock/config"
+
+if [ -f "$config" ]; then
+    dim=$(awk '$1 ~ "dim" {print $2 }' $config)
+    blur=$(awk '$1 ~ "blur" {print $2 }' $config)
+    base_color=$(awk '$1 ~ "base_color" {print $2 }' $config)
+    verify_color=$(awk '$1 ~ "verify_color" {print $2 }' $config)
+    wrong_color=$(awk '$1 ~ "wrong_color" {print $2 }' $config)
+    wallPath=$(awk '$1 ~ "wallpaper" {print $2 }' $config)
+else
+    dim=0.7
+    blur_sigma=5
+    base_color="eceff4"
+    verify_color="a3be8c"
+    wrong_color="bf616a"
+    wallPath="$1"
+fi
+
+if [ -z $wallPath ]; then
+    echo "no wallpaper path was entered ..."
+    exit
+fi
+
+sc_res=$(xdpyinfo | grep -w "dimensions" | sed -r 's/^[^0-9]*([0-9]+x[0-9]+).*$/\1/')
+
+convert $wallPath -resize $sc_res^ -gravity center -extent $sc_res -blur 0x$blur_sigma -gamma $dim RGB:- | i3lock --raw $sc_res:rgb --image /dev/stdin \
+--indicator \
+--radius 30 \
+--ring-width 9 \
+--ind-pos x+65+r:y+h-134-r \
+--ring-color "$base_color"33 \
+--inside-color "$base_color"cc \
+--line-color  00000000 \
+--separator-color  "$base_color"cc \
+--keyhl-color "$base_color"44 \
+--bshl-color  "$base_color"44 \
+--redraw-thread \
+\
+--clock \
+--force-clock \
+\
+--time-pos x+155:y+h-140 \
+--time-color "$base_color"dd \
+--time-font "Hurmit Nerd Font Mono:Bold:Italic" \
+--time-size 92 \
+--time-align 1 \
+\
+--date-pos tx+5:ty+37 \
+--date-str "%A %m %Y" \
+--date-color "$base_color"dd \
+--date-font  "Hurmit Nerd Font Mono:Bold:Italic" \
+--date-size 28 \
+--date-align 1 \
+\
+--layout-pos tx+395:ty+35 \
+--keylayout 2 \
+--layout-color "$base_color"dd \
+--layout-font  "Hurmit Nerd Font Mono:Bold" \
+--layout-size 22 \
+--layout-align 0 \
+\
+--ringver-color "$verify_color"cc \
+--insidever-color "$verify_color"44 \
+\
+--ringwrong-color "$wrong_color"cc \
+--insidewrong-color "$wrong_color"44 \
+\
+--wrong-text "" \
+--verif-text "" \
+--noinput-text "" \
+--greeter-text "" \
+--lock-text "" \
+--no-modkey-text
+

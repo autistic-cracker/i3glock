@@ -3,7 +3,7 @@
 ## Installation
 ### install the dependencies:
 ```sh
-sudo pacman -S imagemagick otf-hermit-nerd
+sudo pacman -S imagemagick xorg-xdpyinfo otf-hermit-nerd
 paru -S i3lock-color
 ```
 ### make the installer executable and run it as root
@@ -28,7 +28,7 @@ frankly its pretty self-explanatory   ...
 ##Integration
 if you want to integrate it with your desktop environment :
 ```sh
-xss-lock -l -s ${XDG_SESSION_ID} -- "i3glock" 
+xss-lock -l -s ${XDG_SESSION_ID} -- i3glock
 ```
 add this line to somewhere that runs on srart of the session .
 ### awesomewm 
